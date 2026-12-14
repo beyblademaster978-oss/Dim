@@ -39,7 +39,7 @@ And Inshallah we will be together forever and ever
 Remmeber when I had a surgery baby? We got through ittttt
 And well ge tthrough this together tooo
 got itttttt
-Mwaaaah I love you baby.`
+Mwaaaah I love you baby.`,
 
 
   // Reasons for the flip cards (add or remove as many as you like)
@@ -377,6 +377,26 @@ Mwaaaah I love you baby.`
   .final.show { opacity: 1; }
 
   .nav-row { display: flex; justify-content: center; gap: 10px; align-items: center; }
+
+  /* ---------- phone fixes ---------- */
+  html { background: linear-gradient(160deg, #ffe3ec 0%, #f3e6ff 50%, #e3f0ff 100%); min-height: 100%; }
+  body { background: transparent; }
+  img, .hug-heart, .buddy, .card, .envelope { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .bubble { white-space: normal; width: max-content; max-width: min(300px, 86vw); text-align: center; }
+  .back { overflow-y: auto; }
+  @media (max-width: 520px) {
+    body { padding: 14px 12px 32px; }
+    h1, .title { font-size: 2rem; }
+    .cards { grid-template-columns: 1fr; gap: 10px; }
+    .card { height: 104px; }
+    .front { flex-direction: row; gap: 10px; }
+    .front .fl { width: 52px; height: 52px; }
+    .front small { margin-top: 0; font-size: .95rem; }
+    .back { font-size: 1.25rem; padding: 10px 16px; }
+    .letter { padding: 30px 20px 24px; }
+    .message { font-size: 1.45rem; }
+    .sky { height: 260px; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
