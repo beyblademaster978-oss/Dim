@@ -396,6 +396,15 @@ Mwaaaah I love you baby.`,
     .letter { padding: 30px 20px 24px; }
     .message { font-size: 1.45rem; }
     .sky { height: 260px; }
+    .buddies.has-img { height: 112px; }
+    .mochi .buddy-img { height: 92px; }
+    .twinkle .buddy-img { height: 76px; }
+    .bubble { bottom: 96px; }
+    .sub { margin-bottom: 12px; }
+    .mood { padding: 9px 4px; }
+    .mood span { font-size: 1.5rem; margin-bottom: 2px; }
+    .mood-reply { margin-top: 10px; min-height: 0; font-size: 1.35rem; }
+    .btn { margin-top: 14px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -654,6 +663,12 @@ function jumpBuddies() {
   });
 }
 
+function reveal(id, scroll = true) {
+  const el = document.getElementById(id);
+  el.classList.remove("hidden");
+  if (scroll) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "nearest" }), 150);
+}
+
 /* ---------------- scenes ---------------- */
 const scenes = [...document.querySelectorAll(".scene")];
 const dots = document.getElementById("dots");
@@ -703,7 +718,7 @@ MOODS.forEach(m => {
     document.getElementById("moodReply").textContent = m.reply;
     say("we got you 💞");
     jumpBuddies();
-    document.getElementById("moodNext").classList.remove("hidden");
+    reveal("moodNext");
   });
   moodsEl.appendChild(b);
 });
@@ -718,7 +733,7 @@ function finishLetter() {
   typedDone = true;
   document.getElementById("fromLine").classList.remove("hidden");
   document.getElementById("skipType").style.display = "none";
-  document.getElementById("letterNext").classList.remove("hidden");
+  reveal("letterNext", false);
 }
 onEnter[2] = () => {
   if (typedDone) return;
@@ -761,7 +776,7 @@ onEnter[3] = () => {
       if (cleared === CLOUD_COUNT) {
         sky.classList.add("clear");
         counter.textContent = "see? the sky always clears up ☀️ and so will this";
-        document.getElementById("cloudNext").classList.remove("hidden");
+        reveal("cloudNext");
       }
     });
     sky.appendChild(c);
@@ -791,7 +806,7 @@ CONFIG.reasons.forEach((r, i) => {
       if (flippedSet.size === CONFIG.reasons.length) {
         say("and a million more 💞", 3000);
         jumpBuddies();
-        document.getElementById("cardsNext").classList.remove("hidden");
+        reveal("cardsNext");
       }
     }
   });
@@ -839,7 +854,7 @@ function completeHug() {
   say("🫂🫂🫂", 3000);
   finalEl.textContent = CONFIG.finalLine;
   finalEl.classList.add("show");
-  document.getElementById("restart").classList.remove("hidden");
+  reveal("restart");
 }
 heart.addEventListener("pointerdown", startHold);
 ["pointerup","pointerleave","pointercancel"].forEach(ev => heart.addEventListener(ev, stopHold));
