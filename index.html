@@ -379,6 +379,9 @@ Mwaaaah I love you baby.`,
   .nav-row { display: flex; justify-content: center; gap: 10px; align-items: center; }
 
   /* ---------- phone fixes ---------- */
+  /* images never grab touches, so long-pressing can't open the save/copy menu */
+  img { pointer-events: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+  .hug-heart { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: none; }
   html { background: linear-gradient(160deg, #ffe3ec 0%, #f3e6ff 50%, #e3f0ff 100%); min-height: 100%; }
   body { background: transparent; }
   img, .hug-heart, .buddy, .card, .envelope { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -823,6 +826,8 @@ let level = 0, holdTimer = null, decayTimer = null, hugDone = false;
 function startHold(e) {
   if (hugDone) return;
   e.preventDefault();
+  if (e.pointerId !== undefined && heart.setPointerCapture) { try { heart.setPointerCapture(e.pointerId); } catch (_) {} }
+  if (holdTimer) clearInterval(holdTimer);
   clearInterval(decayTimer);
   heart.classList.add("holding");
   holdTimer = setInterval(() => {
@@ -859,6 +864,10 @@ function completeHug() {
 heart.addEventListener("pointerdown", startHold);
 ["pointerup","pointerleave","pointercancel"].forEach(ev => heart.addEventListener(ev, stopHold));
 heart.addEventListener("contextmenu", e => e.preventDefault());
+// stop the phone's long-press menu / text selection from hijacking the hold
+heart.addEventListener("touchstart", e => e.preventDefault(), { passive: false });
+heart.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
+document.addEventListener("contextmenu", e => { if (e.target.closest(".hug-heart, img")) e.preventDefault(); });
 heart.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) startHold(e); });
 heart.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") stopHold(); });
 
